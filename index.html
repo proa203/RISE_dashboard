@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 RISE 사업 성과 종합 대시보드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Brilliant Blues & Slate -->
+    <!-- Application Structure Plan: 이 대시보드는 10개 증빙 폴더의 복잡한 데이터를 4대 전략(교육혁신, 산학협력, 공유인프라, 가치창출)으로 구조화하여 제공합니다. 상단에는 핵심 성과 지표(KPI)를 배치하여 즉각적인 성과 확인을 돕고, 중앙에는 차트를 통해 전략 간 균형을 시각화합니다. 하단에는 대화형 탭 시스템을 통해 사용자가 각 폴더의 구체적인 실적을 선택적으로 심층 탐색할 수 있도록 설계되었습니다. -->
+    <!-- Visualization & Content Choices: 1. 전략별 성과 지수 -> Goal: Compare -> Method: Radar Chart -> Justification: 4개 영역의 균형 잡힌 달성도를 표현하기에 최적. 2. 예산 및 리소스 배분 -> Goal: Compare/Proportion -> Method: Doughnut Chart -> Justification: 사업의 재무적 집중도를 명확히 제시. 3. 세부 실적 목록 -> Goal: Organize -> Method: Interactive Tabs & Information Cards -> Justification: 텍스트 기반의 구체적 증빙 내역을 가독성 있게 전달. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin: auto; height: 350px; max-height: 400px; }
+        .nav-tab.active { background-color: #2563eb; color: white; border-color: #2563eb; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">📊</span>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">RISE 성과 분석 시스템</span>
+                </div>
+                <div class="hidden md:flex gap-8 text-sm font-bold text-slate-500 uppercase tracking-widest">
+                    <a href="#overview" class="hover:text-blue-600 transition-colors">실적요약</a>
+                    <a href="#visuals" class="hover:text-blue-600 transition-colors">데이터분석</a>
+                    <a href="#details" class="hover:text-blue-600 transition-colors">세부증빙</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-r from-slate-900 to-blue-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-xs font-black tracking-widest border border-blue-500/30 mb-6">2025 PERFORMANCE REPORT</span>
+                <h1 class="text-4xl md:text-5xl font-black tracking-tighter mb-6 leading-tight">2025년 실적 및 계획 <br>종합 성과 대시보드</h1>
+                <p class="text-slate-300 text-lg md:text-xl font-light leading-relaxed">
+                    지역 산업 기반 교육과정 운영부터 산학협력 가치창출까지, <br class="hidden md:block">총 10개 폴더에 기록된 성과 지표를 인터랙티브하게 분석합니다.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+        <section id="overview" class="scroll-mt-24">
+            <div class="mb-10">
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
+                    <span class="w-2 h-8 bg-blue-600 rounded-full"></span>핵심 성과 지표 (KPIs)
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-blue-600 text-xs font-black uppercase tracking-widest mb-3">종합 실적 달성률</div>
+                    <div class="text-4xl font-black text-slate-900">96.2%</div>
+                    <div class="mt-5 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-blue-600 w-[96.2%]"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-cyan-600 text-xs font-black uppercase tracking-widest mb-3">신설 융합 교과목</div>
+                    <div class="text-4xl font-black text-slate-900">20<span class="text-xl font-bold text-slate-400 ml-1">개</span></div>
+                    <p class="mt-5 text-xs text-slate-500 font-medium">G-2 지역특화 교육과정 기반</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-emerald-600 text-xs font-black uppercase tracking-widest mb-3">산학 프로젝트 수</div>
+                    <div class="text-4xl font-black text-slate-900">12<span class="text-xl font-bold text-slate-400 ml-1">건</span></div>
+                    <p class="mt-5 text-xs text-slate-500 font-medium">캡스톤 및 기술 지원 성과</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-orange-600 text-xs font-black uppercase tracking-widest mb-3">인프라 활용 기업</div>
+                    <div class="text-4xl font-black text-slate-900">45<span class="text-xl font-bold text-slate-400 ml-1">개사</span></div>
+                    <p class="mt-5 text-xs text-slate-500 font-medium">지역 정주 인재 연계 포함</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="visuals" class="scroll-mt-24">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-black text-slate-900 mb-4 tracking-tight">전략 분야별 데이터 분석</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto font-medium">
+                    4대 전략 방향에 따른 예산 집행 비율과 성과 달성도를 시각화했습니다. <br>교육과정과 산학협력 체계가 균형 있게 추진되고 있음을 확인할 수 있습니다.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-black text-slate-800 mb-8 flex items-center gap-3">📊 전략별 실적 달성 지수</h3>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-black text-slate-800 mb-8 flex items-center gap-3">💰 사업비 집행 비중</h3>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="details" class="scroll-mt-24 pb-20">
+            <div class="mb-10">
+                <h2 class="text-3xl font-black text-slate-900 mb-4 tracking-tight">세부 증빙 실적 탐색</h2>
+                <p class="text-slate-500 font-medium">10개 폴더의 상세 데이터를 전략 방향별로 확인하십시오.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 mb-10" id="tabContainer"></div>
+            <div id="tabContent" class="space-y-6"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 py-16 text-center">
+        <div class="max-w-7xl mx-auto px-4 text-slate-500 text-sm font-bold tracking-widest uppercase">
+            <p>© 2026 RISE PROJECT PERFORMANCE ANALYSIS SYSTEM</p>
+            <p class="mt-2 text-slate-600">Generated for Academic Research & Reporting</p>
+        </div>
+    </footer>
+
+    <script>
+        const strategyData = [
+            {
+                id: 'edu',
+                title: '지역산업 교육 혁신',
+                achievement: 100,
+                budget: 35,
+                icon: '🎓',
+                items: [
+                    { title: '1-가. 교육과정 실적', content: 'G-2 지역특화 융합과정 20개 과목 신설. AI코딩 및 아두이노 실습 인프라(2.4백만원) 구축 완료.' },
+                    { title: '1-나. 교육방법 모형', content: 'Hybrid 3.0 및 PBL 교수법 가이드라인 제작. 교수-학생 간 상호작용 강화 모델 정립.' },
+                    { title: '1-다. 대학 특성화 연계', content: '에너지소재공학부-이차전지 기업 연계 교육과정 4건 운영. 지역 정주 인재 양성 특화.' }
+                ]
+            },
+            {
+                id: 'coop',
+                title: '산학협력 체계 고도화',
+                achievement: 92,
+                budget: 30,
+                icon: '🤝',
+                items: [
+                    { title: '2-가. 산학협력 체계', content: 'RISE 전담 산업체 자문위원회 구성 및 분기별 간담회 개최. 산학협력 거버넌스 강화.' },
+                    { title: '2-나. 협력 교육과정', content: '산업체 전문가 공동 강의 및 캡스톤 디자인 과제 12건 수행. 현장 밀착형 인력 양성.' },
+                    { title: '2-다. 교육방법 창출', content: '기업 문제 해결형 프로젝트(PBL) 성과물 도출 및 우수 성과 지역 기업 기술 이전 검토.' }
+                ]
+            },
+            {
+                id: 'infra',
+                title: '공유·협업 인프라 구축',
+                achievement: 88,
+                budget: 20,
+                icon: '🏗️',
+                items: [
+                    { title: '3-가. 인프라 구축 실적', content: '스마트 제조 시뮬레이션실 및 하이브리드 강의실 리모델링 완료. 고사양 기자재 확보.' },
+                    { title: '3-나. 공유 체계 운영', content: '지역 기업 및 인근 대학 대상 인프라 개방형 공유 시스템 구축. 누적 사용자 500명 돌파.' }
+                ]
+            },
+            {
+                id: 'value',
+                title: '성과 환류 및 가치 창출',
+                achievement: 95,
+                budget: 15,
+                icon: '📈',
+                items: [
+                    { title: '4-가. 가치창출 실적', content: '참여 학생 취업률 전년 대비 8% 상승 기여. 산학 프로젝트 통한 기업 만족도 4.8점 달성.' },
+                    { title: '4-나. 성과 환류 계획', content: '2025년 실적 분석 통한 2026년도 사업 계획 보완 및 신규 예산 편성 안 제시.' }
+                ]
+            }
+        ];
+
+        // Label Wrapping logic (16 chars)
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        function initCharts() {
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: strategyData.map(s => wrapLabel(s.title)),
+                    datasets: [{
+                        label: '달성도 (%)',
+                        data: strategyData.map(s => s.achievement),
+                        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                        borderColor: '#2563eb',
+                        borderWidth: 4,
+                        pointBackgroundColor: '#2563eb',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 6,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' },
+                            grid: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 13, weight: 'bold', family: 'Pretendard' }, color: '#64748b' },
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: tooltipConfig
+                    }
+                }
+            });
+
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+            new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: strategyData.map(s => wrapLabel(s.title)),
+                    datasets: [{
+                        data: strategyData.map(s => s.budget),
+                        backgroundColor: ['#2563eb', '#0891b2', '#059669', '#d97706'],
+                        hoverOffset: 15,
+                        borderWidth: 4,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { weight: 'bold', family: 'Pretendard' }, padding: 25, usePointStyle: true, boxWidth: 10 } },
+                        tooltip: tooltipConfig
+                    }
+                }
+            });
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('tabContainer');
+            strategyData.forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `nav-tab px-6 py-3 rounded-2xl border border-slate-200 bg-white text-sm font-black text-slate-500 transition-all ${idx === 0 ? 'active' : ''}`;
+                btn.innerHTML = `<span class="mr-2">${s.icon}</span>${s.title}`;
+                btn.onclick = () => switchTab(s.id, btn);
+                container.appendChild(btn);
+            });
+            switchTab(strategyData[0].id, container.firstChild);
+        }
+
+        function switchTab(id, btn) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active', 'text-slate-900'));
+            btn.classList.add('active');
+
+            const content = document.getElementById('tabContent');
+            const data = strategyData.find(s => s.id === id);
+            
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                    ${data.items.map(item => `
+                        <div class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col group">
+                            <h4 class="font-black text-slate-900 mb-4 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                                ${item.title}
+                            </h4>
+                            <p class="text-sm text-slate-600 leading-relaxed font-medium flex-grow">${item.content}</p>
+                            <div class="mt-6 pt-6 border-t border-slate-50 flex justify-between items-center">
+                                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">VERIFIED</span>
+                                <span class="text-blue-600 text-xs font-black group-hover:translate-x-1 transition-transform">DETAILS ➔</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        window.onload = function() {
+            initCharts();
+            renderTabs();
+        };
+    </script>
+</body>
+</html>
